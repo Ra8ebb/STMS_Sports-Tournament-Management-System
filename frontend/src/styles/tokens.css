@@ -1,0 +1,61 @@
+/* =============================================================================
+   STMS design tokens – "chalk lines on a pitch, with a referee's card".
+   Every color, size, radius and shadow used by the interface is defined here.
+   Documented in docs/DESIGN_SYSTEM.md.
+   ============================================================================= */
+:root {
+  /* Brand */
+  --pitch-900: #0a3f35;
+  --pitch-700: #0f5c4d;   /* primary: actions, links, active navigation */
+  --pitch-600: #157263;
+  --pitch-100: #dcebe5;
+  --pitch-50: #eef6f2;
+  --card-yellow: #f2c230; /* accent: champions, winners, live highlights (used sparingly) */
+  --card-yellow-soft: #fdf3cf;
+
+  /* Neutrals */
+  --chalk: #f5f8f6;       /* app background */
+  --surface: #ffffff;     /* panels, tables, dialogs */
+  --surface-sunk: #edf2ef;/* inputs on dark rows, table headers */
+  --ink: #14211d;         /* primary text */
+  --ink-2: #44554f;       /* secondary text */
+  --ink-3: #5b6c66;         /* tertiary text, placeholders (5.6:1 on white, 5.2:1 on chalk) */
+  --line: #d3ddd8;        /* borders and dividers */
+  --line-strong: #b5c4bd;
+
+  /* Status */
+  --success: #1f7a4d;  --success-bg: #e3f3ea;
+  --warning: #8a5a00;  --warning-bg: #fbf0d4;
+  --danger:  #c23a3a;  --danger-bg:  #fbe7e6;
+  --info:    #275f9e;  --info-bg:    #e5eef9;
+
+  /* Typography */
+  --font-body: 'Barlow', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-display: 'Barlow Condensed', 'Barlow', system-ui, sans-serif;
+  --text-xs: 0.78rem;
+  --text-sm: 0.875rem;
+  --text-md: 1rem;
+  --text-lg: 1.15rem;
+  --text-xl: 1.5rem;
+  --text-2xl: 2rem;
+  --text-3xl: 2.75rem;
+  --leading: 1.5;
+
+  /* Spacing scale (4px base) */
+  --s-1: 4px; --s-2: 8px; --s-3: 12px; --s-4: 16px; --s-5: 20px; --s-6: 24px; --s-8: 32px; --s-10: 40px; --s-12: 48px;
+
+  /* Radii: controls are tighter than containers */
+  --r-sm: 4px;
+  --r-md: 6px;
+  --r-lg: 10px;
+  --r-pill: 999px;
+
+  /* Elevation: only overlays float */
+  --shadow-panel: 0 1px 0 rgba(20, 33, 29, 0.04);
+  --shadow-overlay: 0 18px 48px rgba(10, 63, 53, 0.22), 0 2px 6px rgba(10, 63, 53, 0.12);
+
+  --focus: 0 0 0 3px rgba(242, 194, 48, 0.85);
+  --sidebar-w: 248px;
+  --topbar-h: 60px;
+  --content-max: 1180px;
+}

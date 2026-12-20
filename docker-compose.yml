@@ -1,0 +1,52 @@
+# One-command local stack: PostgreSQL + Spring Boot backend + React frontend served by nginx.
+#   cp .env.example .env    (then edit the values)
+#   docker compose up --build
+# Open http://localhost:8081
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-stms}
+      POSTGRES_USER: ${POSTGRES_USER:-stms}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}
+    volumes:
+      - stms-db:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+    ports:
+      - "127.0.0.1:5432:5432"
+
+  backend:
+    build: ./backend
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      STMS_DB_URL: jdbc:postgresql://db:5432/${POSTGRES_DB:-stms}
+      STMS_DB_USER: ${POSTGRES_USER:-stms}
+      STMS_DB_PASSWORD: ${POSTGRES_PASSWORD}
+      STMS_JWT_SECRET: ${STMS_JWT_SECRET:?Set STMS_JWT_SECRET in .env}
+      STMS_ADMIN_EMAIL: ${STMS_ADMIN_EMAIL:-}
+      STMS_ADMIN_PASSWORD: ${STMS_ADMIN_PASSWORD:-}
+      STMS_DEMO_DATA: ${STMS_DEMO_DATA:-true}
+      STMS_CORS_ORIGINS: ${STMS_CORS_ORIGINS:-http://localhost:8081}
+    ports:
+      - "127.0.0.1:8080:8080"
+
+  frontend:
+    build:
+      context: ./frontend
+      args:
+        VITE_SHOW_DEMO_ACCOUNTS: ${STMS_DEMO_DATA:-true}
+    depends_on:
+      - backend
+    environment:
+      BACKEND_URL: http://backend:8080
+    ports:
+      - "8081:80"
+
+volumes:
+  stms-db:

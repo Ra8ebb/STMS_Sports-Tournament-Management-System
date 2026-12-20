@@ -1,0 +1,19 @@
+# Test profile. By default the integration tests run on an in-memory H2 database in PostgreSQL
+# compatibility mode (no installation needed). To run them against a real PostgreSQL database,
+# set STMS_TEST_DB_URL / STMS_TEST_DB_USER / STMS_TEST_DB_PASSWORD (the CI workflow does this).
+spring:
+  datasource:
+    url: ${STMS_TEST_DB_URL:jdbc:h2:mem:stms;MODE=PostgreSQL;DATABASE_TO_LOWER=TRUE;DEFAULT_NULL_ORDERING=HIGH;DB_CLOSE_DELAY=-1}
+    username: ${STMS_TEST_DB_USER:sa}
+    password: ${STMS_TEST_DB_PASSWORD:}
+  flyway:
+    clean-disabled: false
+
+stms:
+  jwt:
+    secret: test-secret-test-secret-test-secret-0123456789
+  admin:
+    email: admin@test.io
+    password: Admin12345
+    name: Test Administrator
+  demo-data: false

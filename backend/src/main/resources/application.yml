@@ -1,0 +1,62 @@
+# STMS backend configuration. Every value can be overridden with an environment variable
+# (see ../.env.example). Never commit real secrets.
+server:
+  port: ${PORT:8080}
+  error:
+    include-message: always
+    include-stacktrace: never
+
+spring:
+  application:
+    name: stms-backend
+  datasource:
+    url: ${STMS_DB_URL:jdbc:postgresql://localhost:5432/stms}
+    username: ${STMS_DB_USER:stms}
+    password: ${STMS_DB_PASSWORD:stms}
+    hikari:
+      maximum-pool-size: ${STMS_DB_POOL_SIZE:10}
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate          # the schema is owned by Flyway migrations
+    properties:
+      hibernate:
+        jdbc.time_zone: UTC
+        default_batch_fetch_size: 50
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+  jackson:
+    serialization:
+      write-dates-as-timestamps: false
+    default-property-inclusion: always
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health
+  endpoint:
+    health:
+      show-details: never
+
+stms:
+  jwt:
+    # Development default only. Production MUST set STMS_JWT_SECRET (>= 32 random characters).
+    secret: ${STMS_JWT_SECRET:dev-only-secret-change-me-0123456789-abcdefghijklmnop}
+    lifetime-hours: ${STMS_JWT_LIFETIME_HOURS:8}
+  cors:
+    # Comma-separated list of allowed browser origins (only needed when the frontend is served
+    # from a different origin than /api, e.g. a Vite dev server without proxy or a separate host).
+    allowed-origins: ${STMS_CORS_ORIGINS:http://localhost:5173}
+  admin:
+    # First System Administrator, created at start-up if no system administrator exists yet.
+    email: ${STMS_ADMIN_EMAIL:}
+    password: ${STMS_ADMIN_PASSWORD:}
+    name: ${STMS_ADMIN_NAME:System Administrator}
+  demo-data: ${STMS_DEMO_DATA:false}
+
+logging:
+  level:
+    root: INFO
+    org.hibernate.SQL: WARN
